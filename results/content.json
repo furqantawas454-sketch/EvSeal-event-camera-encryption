@@ -86,5 +86,6 @@
   ],
   "period": 112157
  },
- "Du, attacker trained on original events": 0.10984848484848485
+ "Du, attacker trained on original events": 0.10984848484848485,
+ "Zhang, attacker trained on original events": 0.3409090909090909
 }

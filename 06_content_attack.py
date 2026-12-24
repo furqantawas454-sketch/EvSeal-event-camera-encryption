@@ -29,6 +29,6 @@ if __name__ == '__main__':
     for k in r[0]:
         X = np.array([q[k] for q in r]); ok = ExtraTreesClassifier(500, random_state=0, n_jobs=4, class_weight='balanced').fit(X[:n], y[:n]).predict(X[n:]) == y[n:]; R[k] = float(ok.mean()); print(k, R[k], flush=True)
         if k == 'plain': original = ExtraTreesClassifier(500, random_state=0, n_jobs=4, class_weight='balanced').fit(X[:n], y[:n])
-        if k == 'Du': R['Du, attacker trained on original events'] = float((original.predict(X[n:]) == y[n:]).mean())
+        if k in ('Du', 'Zhang'): R[k + ', attacker trained on original events'] = float((original.predict(X[n:]) == y[n:]).mean())
         if 'all windows' in k: R['longer recordings named'].append(int(ok[long].sum()))
     R['EvSeal'] = float(np.mean([R['EvSeal %d' % k] for k in range(N)])); R['EvSeal, all windows'] = float(np.mean([R['EvSeal, all windows %d' % k] for k in range(N)])); R['known'] = known(); print(R['known']); save('content', R)
