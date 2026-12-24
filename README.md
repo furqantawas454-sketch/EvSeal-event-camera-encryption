@@ -1,6 +1,6 @@
 # EvSeal: encryption of event camera streams with a hidden event rate
 
-Code for the paper *Hiding Motion in Encrypted Event Camera Streams: Exact Decryption with a Constant Event Rate* (Furqan Ahmad).
+Code for the paper *Encrypted but Not Hidden: Event Rates Reveal Human Gestures in Event Camera Streams* (Furqan Ahmad).
 
 An event camera sends more data when more moves. Encrypting each event does not hide this. EvSeal hides the content and the number of the events. True events, repeated events and dummy events are mapped by one keyed permutation to encrypted windows that all have the same number of valid events.
 
