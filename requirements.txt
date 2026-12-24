@@ -1,0 +1,8 @@
+numpy
+scipy
+cryptography
+scikit-learn
+matplotlib
+evlib
+pyarrow
+huggingface_hub

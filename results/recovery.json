@@ -1,0 +1,126 @@
+{
+ "clips": 264,
+ "events": 109701735,
+ "sealed": 331294200,
+ "all_exact": true,
+ "valid": true,
+ "constant": true,
+ "distinct": true,
+ "max_copies": 4,
+ "copies": 4368399,
+ "loss": [
+  {
+   "kind": "packet",
+   "q": 0.01,
+   "kept": 0.9884557823129252,
+   "read": 0.9886052195077246,
+   "verified": 1.0,
+   "wrong": 0
+  },
+  {
+   "kind": "packet",
+   "q": 0.05,
+   "kept": 0.9452434807256237,
+   "read": 0.945050835965015,
+   "verified": 1.0,
+   "wrong": 0
+  },
+  {
+   "kind": "packet",
+   "q": 0.1,
+   "kept": 0.9019790249433107,
+   "read": 0.9042830867827057,
+   "verified": 1.0,
+   "wrong": 0
+  },
+  {
+   "kind": "packet",
+   "q": 0.3,
+   "kept": 0.6984107142857144,
+   "read": 0.6959043739838672,
+   "verified": 1.0,
+   "wrong": 0
+  },
+  {
+   "kind": "packet",
+   "q": 0.5,
+   "kept": 0.4918795351473923,
+   "read": 0.4935015824844437,
+   "verified": 1.0,
+   "wrong": 0
+  },
+  {
+   "kind": "event",
+   "q": 0.0001,
+   "kept": 0.9999063186278598,
+   "read": 0.9999097556537008,
+   "verified": 0.9781791391600883,
+   "wrong": 0
+  },
+  {
+   "kind": "event",
+   "q": 0.001,
+   "kept": 0.9989321400772803,
+   "read": 0.9989019878889308,
+   "verified": 0.7654625405591129,
+   "wrong": 0
+  },
+  {
+   "kind": "event",
+   "q": 0.01,
+   "kept": 0.9900768064474282,
+   "read": 0.9901563574875009,
+   "verified": 0.08291393382252067,
+   "wrong": 0
+  },
+  {
+   "kind": "event",
+   "q": 0.1,
+   "kept": 0.8999398321889568,
+   "read": 0.8995081827618144,
+   "verified": 0.0,
+   "wrong": 0
+  },
+  {
+   "kind": "event",
+   "q": 0.5,
+   "kept": 0.499962225141078,
+   "read": 0.49933420505449205,
+   "verified": 0.0,
+   "wrong": 0
+  },
+  {
+   "kind": "shuffle",
+   "q": 1.0,
+   "kept": 1.0,
+   "read": 1.0,
+   "verified": 1.0,
+   "wrong": 0
+  },
+  {
+   "kind": "cut",
+   "q": 0.1,
+   "kept": 0.10000000000000002,
+   "read": 0.10407845226165541,
+   "verified": 1.0,
+   "wrong": 0
+  },
+  {
+   "kind": "cut",
+   "q": 0.3,
+   "kept": 0.29999999999999993,
+   "read": 0.32500996301968876,
+   "verified": 1.0,
+   "wrong": 0
+  }
+ ],
+ "loss_clips": 12,
+ "tamper": {
+  "position of one event": 1.0,
+  "polarity of one event": 1.0,
+  "time of one event by 1 us": 1.0,
+  "one event removed": 1.0,
+  "one bit of a record": 1.0,
+  "records of two windows exchanged": 1.0
+ }
+}
