@@ -3,7 +3,8 @@ Choices that the papers leave open are marked with OPEN."""
 import numpy as np
 class Du:
     """Du et al., Sensors 2021: position scrambling and polarity flipping with sequences of the 2D-SIMM map."""
-    def __init__(s, W, H, x0=.3141, y0=.2718, Hk=.5772, G=(11, 23, 37, 41, 53, 67), period=112157): s.W, s.H, s.period = W, H, period; s.st = [((x0 + g * Hk) % 1, (y0 + g * Hk) % 1) for g in G]
+    def __init__(s, W, H, x0=.3141, y0=.2718, Hk=.5772, G=(11, 23, 37, 41, 53, 67), period=112157):      # period: Eq. (12) with score 8.4 and K = 36,694,061 (Raspberry Pi) for 128 x 128 pixels
+        s.W, s.H, s.period = W, H, period; s.st = [((x0 + g * Hk) % 1, (y0 + g * Hk) % 1) for g in G]
     def _seq(s, i, n):
         x, y = s.st[i]; o = np.empty(n)
         for k in range(n + (200 if s.first else 0)):             # OPEN: 200 first values are skipped
@@ -13,7 +14,8 @@ class Du:
         W, H = s.W, s.H; r = [s._seq(i, n) for i, n in enumerate((W, H, W, H, 2 * H, 2 * W))]; I = [np.floor(np.abs(v) * 1e10).astype('i8') for v in r[:4]]     # OPEN: how real numbers become shifts
         x, y, p = (a.ravel() for a in np.meshgrid(np.arange(W), np.arange(H), np.arange(2), indexing='ij')); x0, y0, p0 = x, y, p
         for a, b in ((0, 1), (2, 3)): y = (y + I[a][x]) % H; x = (x + I[b][y]) % W
-        S5, S6 = np.argsort(r[4]), np.argsort(r[5]); q = S5[p * H + y]; p, y = q // H, q % H; q = S6[p * W + x]; p, x = q // W, q % W
+        S5, S6 = np.argsort(np.argsort(r[4])), np.argsort(np.argsort(r[5]))       # place of each element in the sorted sequence, Eqs. (10) and (11)
+        q = S5[p * H + y]; p, y = q // H, q % H; q = S6[p * W + x]; p, x = q // W, q % W
         return ((y0 * W + x0) * 2 + p0), ((y * W + x) * 2 + p)
     def encrypt(s, E):
         X = E.copy(); s.first = True; k = (E['y'].astype('i8') * s.W + E['x']) * 2 + E['p']; o = np.empty_like(k)

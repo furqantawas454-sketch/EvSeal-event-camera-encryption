@@ -63,7 +63,7 @@ Python 3.10 or newer, then `pip install -r requirements.txt`.
 | `11_figures.py` | Figs. 1, 2 and 4 to 10 |
 | `12_tables.py` | LaTeX files of the measured tables, written to `paper/` |
 
-Figure 3 is drawn in LaTeX. Tables 2, 6 and 12 contain no measurements. Every encryption uses a random nonce, so results of attacks on EvSeal vary around guessing from run to run (6% to 13% in Table 9).
+Figure 3 is drawn in LaTeX. Tables 2, 6 and 12 contain no measurements. Every encryption uses a random nonce, so results of attacks on EvSeal vary around guessing from run to run (6% to 13% in ten runs, Table 9).
 
 ## Recordings
 
